@@ -1,0 +1,53 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>🧑‍🚀 Hello, Word!</h1>
+			<p>
+				Benveuti in HackBytes, un blog di cybersecurity con approfondimenti e tutorial.
+			</p>
+<p>
+                In un mondo sempre più interconnesso, la sicurezza non è un prodotto, ma un processo. 
+                <strong>HackBytes</strong> nasce come un archivio digitale per esplorare il lato offensivo della cybersecurity (Red Teaming) 
+                per comprendere meglio come costruire difese impenetrabili.
+            </p>
+
+            <p>
+                Dimentica la teoria noiosa. Qui sporchiamo le mani con il codice. Ecco cosa troverai nei prossimi articoli:
+            </p>
+
+            <ul class="features-list">
+                <li>
+                    🛠️ <strong>Penetration Testing:</strong> Guide pratiche "step-by-step" su come testare reti, domini, applicazioni e  web.
+                </li>
+                <li>
+                    🚩 <strong>CTF Writeups:</strong> Analisi e soluzioni di sfide Capture The Flag (HackTheBox, TryHackMe) per allenare il pensiero laterale.
+                </li>
+                <li>
+                    💻 <strong>Scripting & Tools:</strong> Automazione con Python, Bash e recensioni degli strumenti essenziali per ogni Ethical Hacker.
+                </li>
+                <li>
+                    🔒 <strong>Deep Dives:</strong> Approfondimenti su crittografia, protocolli di rete e vulnerabilità zero-day.
+                </li>
+            </ul>
+
+            <p>
+                Che tu sia un sysadmin paranoico, uno studente curioso o un aspirante pentester, accendi il terminale e preparati.
+                <br />
+                <strong>Happy Hacking.</strong> 🕵️‍♂️
+            </p>
+		</main>
+		<Footer />
+	</body>
+</html>

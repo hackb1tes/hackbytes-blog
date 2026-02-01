@@ -1,0 +1,144 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  
+  // 1. DEFINIAMO I TAG DEL MENU (Devono esistere sempre!)
+  const menuTags = ['pt', 'ctf', 'scripts', 'deep-dives'];
+
+  // 2. Troviamo anche i tag usati realmente nei post
+  const usedTags = allPosts.map((post) => post.data.tags ?? []).flat();
+
+  // 3. Uniamo tutto rimuovendo i duplicati
+  const uniqueTags = [...new Set([...menuTags, ...usedTags])];
+
+  return uniqueTags.map((tag) => {
+    const filteredPosts = allPosts.filter((post) => 
+        (post.data.tags ?? []).includes(tag)
+    );
+    
+    // Ordiniamo i post dal più recente (opzionale ma consigliato)
+    filteredPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+    return {
+      params: { tag },
+      props: { posts: filteredPosts },
+    };
+  });
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<!doctype html>
+<html lang="it">
+	<head>
+		<BaseHead title={`Tag: ${tag}`} description={`Articoli relativi a ${tag}`} />
+		<style>
+			ul {
+				list-style-type: none;
+				padding: unset;
+			}
+			ul li {
+				display: flex;
+                margin-bottom: 2rem;
+                background: rgba(30, 41, 59, 0.5);
+                border-radius: 12px;
+                overflow: hidden;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transition: transform 0.2s ease;
+			}
+            ul li:hover {
+                transform: translateY(-2px);
+                border-color: var(--accent);
+            }
+			ul li a {
+				display: block;
+                padding: 1.5rem;
+				text-decoration: none;
+                color: var(--gray-dark);
+                width: 100%;
+			}
+			.title {
+				margin: 0;
+				color: rgb(var(--black));
+				line-height: 1;
+                font-size: 1.5rem;
+			}
+			.date {
+				margin: 0;
+				color: var(--gray);
+                font-size: 0.9rem;
+                margin-bottom: 0.5rem;
+			}
+            h1 {
+                margin-bottom: 1em;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                border-bottom: 2px solid var(--accent);
+                display: inline-block;
+                padding-bottom: 10px;
+                color: var(--accent);
+            }
+            
+            /* STILE PER LA PAGINA VUOTA */
+            .empty-state {
+                text-align: center;
+                padding: 4rem 1rem;
+                border: 1px dashed var(--gray);
+                border-radius: 12px;
+                background: rgba(15, 23, 42, 0.3);
+            }
+            .empty-icon {
+                font-size: 3rem;
+                display: block;
+                margin-bottom: 1rem;
+            }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section>
+                <h1>#{tag}</h1>
+				
+                {
+                    posts.length > 0 ? (
+                        /* CASO 1: CI SONO ARTICOLI */
+                        <ul>
+                            {posts.map((post) => (
+                                <li>
+                                    <a href={`/blog/${post.id}/`}>
+                                        <p class="date">
+                                            <FormattedDate date={post.data.pubDate} />
+                                        </p>
+                                        <h4 class="title">{post.data.title}</h4>
+                                        <p>{post.data.description}</p>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        /* CASO 2: NESSUN ARTICOLO (Pagina vuota carina) */
+                        <div class="empty-state">
+                            <span class="empty-icon">👾</span>
+                            <h3>Nessun articolo intercettato... ancora.</h3>
+                            <p>
+                                Questa sezione è in fase di decrittazione. 
+                                <br/>Torna più tardi per nuovi aggiornamenti.
+                            </p>
+                        </div>
+                    )
+                }
+
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
